@@ -24,8 +24,44 @@ const updateClock = () => {
     hourHand.style.transform = `translateX(-50%) rotate(${hoursDegrees}deg)`;
 };
 
-setInterval(updateClock, 1000);
-updateClock();
+// デジタル時計
+const pad2 = (n) => String(n).padStart(2, '0');
+const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+const updateDigital = () => {
+    const now = new Date();
+    document.querySelector('.digital-hm').textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+    document.querySelector('.digital-sec').textContent = `:${pad2(now.getSeconds())}`;
+    document.querySelector('.digital-date').textContent =
+        `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日(${WEEKDAYS[now.getDay()]})`;
+};
+
+// 秒の切り替わりに合わせて更新（setInterval だと最大1秒ずれるため）
+const tick = () => {
+    updateClock();
+    updateDigital();
+    setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+};
+tick();
+
+// 表示モード（アナログ / デジタル / 両方）
+(() => {
+    const root = document.documentElement;
+    const sel = document.getElementById('clockMode');
+    const MODES = ['analog', 'digital', 'both'];
+    const applyMode = (mode) => {
+        if (!MODES.includes(mode)) mode = 'analog';
+        root.setAttribute('data-mode', mode);
+        if (sel) sel.value = mode;
+    };
+    const urlMode = new URLSearchParams(window.location.search).get('mode');
+    applyMode(MODES.includes(urlMode) ? urlMode : localStorage.getItem('clockMode'));
+    if (sel) {
+        sel.addEventListener('change', (e) => {
+            applyMode(e.target.value);
+            localStorage.setItem('clockMode', e.target.value);
+        });
+    }
+})();
 
 // テーマ切替 + 背景色カスタム
 (() => {
@@ -186,7 +222,7 @@ updateClock();
     // 画面クリックでUIトグル（UI要素以外をクリックした場合）
     document.addEventListener('click', (e) => {
         // クリックされた要素がインタラクティブな要素（ボタン、入力など）やその子要素であれば何もしない
-        if (e.target.closest('button, input, label, a')) {
+        if (e.target.closest('button, input, select, label, a')) {
             return;
         }
         const hidden = root.classList.contains('controls-hidden');

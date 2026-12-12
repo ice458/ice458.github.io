@@ -65,6 +65,14 @@
     <div class="theme-toggle">
         <button id="themeToggle" type="button" aria-label="テーマ切り替え">ライト/ダーク</button>
     </div>
+    <div class="mode-picker">
+        <label for="clockMode">表示</label>
+        <select id="clockMode" aria-label="時計の表示モード">
+            <option value="analog">アナログ</option>
+            <option value="digital">デジタル</option>
+            <option value="both">両方</option>
+        </select>
+    </div>
     <div class="bg-picker" role="group" aria-label="ページ背景色設定">
         <label for="bgColor">背景色</label>
         <input id="bgColor" name="bgColor" type="color" value="#1a1a1a" aria-label="背景色カラーピッカー">
@@ -74,6 +82,7 @@
     <div class="ui-help" aria-live="polite">
         ・画面の空白部分をクリック/タップしてUIの表示/非表示を切替。<br>
         ・URL末尾に ?ui=offを付けても非表示にできます。<br>
+        ・?mode=digital（analog / both）で表示モードを指定できます。<br>
         ・OBSのブラウザソースを使う場合、カスタムCSSを空欄にして背景透明を選択します。
     </div>
     <div class="clock">
@@ -96,6 +105,10 @@
             <div class="hand second-hand"></div>
             <div class="center-point"></div>
         </div>
+    </div>
+    <div class="digital">
+        <div class="digital-time"><span class="digital-hm">00:00</span><span class="digital-sec">:00</span></div>
+        <div class="digital-date"></div>
     </div>
     <footer class="page-footer" role="contentinfo" aria-label="サイトナビゲーション">
         <a href="../../index.html">ice458の物置き</a>

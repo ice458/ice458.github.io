@@ -40,6 +40,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
     min-height: 100vh;
     background: var(--bg);
     font-family: 'Montserrat', sans-serif;
@@ -110,7 +111,35 @@ body {
     background: var(--clock-bg);
 }
 
+/* 表示モード切替 */
+.mode-picker {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mode-picker label {
+    color: var(--ui-fg);
+    font-size: 18px;
+}
+
+.mode-picker select {
+    background: var(--clock-bg);
+    color: var(--fg);
+    border: 1px solid var(--clock-border);
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 18px;
+    cursor: pointer;
+}
+
 /* クリーン表示: 設定UIを隠す */
+.controls-hidden .mode-picker,
 .controls-hidden .theme-toggle,
 .controls-hidden .bg-picker,
 .controls-hidden .ui-help,
@@ -313,3 +342,41 @@ body {
 .page-footer a:hover {
     text-decoration: underline;
 }
+
+/* デジタル時計 */
+.digital {
+    display: none;
+    text-align: center;
+    color: var(--number-major);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+}
+
+.digital-time {
+    /* 「00:00:00」が画面幅に収まるサイズ */
+    font-size: min(17vw, 30vh);
+    letter-spacing: 0.02em;
+}
+
+.digital-sec {
+    color: var(--number-minor);
+}
+
+.digital-date {
+    margin-top: 0.6em;
+    font-size: min(5vw, 8vh);
+    font-weight: 300;
+    color: var(--number-minor);
+}
+
+[data-mode="digital"] .clock { display: none; }
+[data-mode="digital"] .digital,
+[data-mode="both"] .digital { display: block; }
+
+/* 両方表示: アナログを縮めて下にデジタルを並べる */
+[data-mode="both"] .clock { zoom: 0.7; }
+[data-mode="both"] .digital { margin-top: 3vmin; }
+[data-mode="both"] .digital-time { font-size: min(10vw, 11vh); }
+[data-mode="both"] .digital-date { font-size: min(3.5vw, 4vh); margin-top: 0.4em; }
