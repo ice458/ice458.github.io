@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <title>可変クロストークヘッドホンアンプ 要約 - ice458</title>
 <style>
-  @page { size: A4 landscape; margin: 12mm 14mm; }
+  @page { size: A4 landscape; margin: 9mm 14mm 6mm; }
   html, body { margin: 0; padding: 0; }
   body {
     font-family: "Yu Gothic", "Hiragino Sans", "Meiryo", sans-serif;
     font-size: 9.5pt;
-    line-height: 1.45;
+    line-height: 1.38;
     color: #111;
     background: #fff;
     /* 和欧文間の八分アキと約物のアキ詰め（styles.css と同じ方針） */
@@ -36,7 +36,7 @@
     margin-top: 0;
   }
   .fig { text-align: center; }
-  .fig img { max-width: 100%; max-height: 46mm; object-fit: contain; }
+  .fig img { max-width: 100%; max-height: 36mm; object-fit: contain; }
   .fig .cap { font-size: 8pt; color: #444; margin-top: 0.5mm; }
   .formula {
     font-family: "Cambria Math", serif;
@@ -44,6 +44,8 @@
     margin: 1mm 0;
     font-size: 10pt;
   }
+  .note { font-size: 9pt; line-height: 1.4; margin-top: 1.5mm; }
+  .note p { margin-bottom: 0.8mm; }
   .spec li { margin-bottom: 0.3mm; }
   strong { color: #000; }
   .lead { font-size: 10pt; margin-bottom: 2mm; }
@@ -93,9 +95,13 @@
     <div class="fig"><img src="img3.webp" alt="クロストークの低減メカニズム"><div class="cap">クロストークの低減メカニズム</div></div>
     <div class="fig"><img src="img4.webp" alt="クロストーク測定結果 左: 可変機能OFF時  右: -20dB設定時"><div class="cap">クロストーク周波数特性<br>左: 可変機能OFF時  右: -20dB設定時</div></div>
   </div>
-  <p><strong>本機のクロストーク低減技術について</strong><br>
-    4極ジャックのスリーブを2接点化し、リターン電流経路(S端子)と基準電位ノード(R2端子)を分離する基本構成は、ニックネーム氏(Thyris Electronics)による特許第7801839号と共通します。同特許がS端子をパワーグランドに直結し、R2端子で検出した電位をバッファ経由で信号処理の基準として追従させる構成であるのに対し、本機ではアンプによる能動制御でS端子を駆動してR2端子電位を(VDD-VSS)/2に固定する点が異なります。</p>
-
-
+  <div class="note">
+    <p><strong>本機のクロストーク低減技術について</strong><br>
+    4極ジャックのスリーブを2接点化してリターン電流経路(S端子)と電位の検出点(R2端子)を分離し、検出した電位をバッファ経由で信号処理の基準にする構成は、ニックネーム氏(Thyris Electronics)の<a href="https://thyris.jp/technology.html" target="_blank" rel="noopener noreferrer">グランドセンシング技術</a>(特許第7801839号)と共通します。本質的な違いは、プラグのスリーブ電位を制御するフィードバックの有無です。</p>
+    <ul>
+      <li><strong>同特許:</strong> S端子はパワーグランドに直結。接触抵抗とリターン電流によってスリーブ電位は変動するが、信号の基準をその変動に追従させることで影響を打ち消す。スリーブ電位そのものを制御する帰還ループは持たない。</li>
+      <li><strong>本機:</strong> S端子をアンプの出力で駆動し、R2端子の電位をその反転入力に戻す。S端子の接触抵抗が負帰還ループの中に入るため、スリーブ電位の変動自体がループゲインに応じて抑えられ、(VDD-VSS)/2に保たれる。抑えきれずに残った変動には、同特許と同じく信号の基準が追従する。</li>
+    </ul>
+  </div>
 </body>
 </html>
